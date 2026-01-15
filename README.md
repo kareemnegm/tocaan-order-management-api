@@ -23,6 +23,7 @@ A comprehensive Laravel-based RESTful API for managing orders and payments with 
 - **Business Rules**: Enforced validation (e.g., orders with payments cannot be deleted)
 - **Localization**: Support for Arabic and English error/success messages
 - **Comprehensive Testing**: 69+ test cases covering all features
+- **PSR-12 Pre-Commit Validation**: Automatic code quality checks before commits
 
 ## 📦 Requirements
 
@@ -343,10 +344,40 @@ Open `coverage/index.html` in your browser.
 ### Code Quality
 
 - ✅ **PSR-12**: Code follows PSR-12 standards
+- ✅ **Pre-Commit Hook**: Automatic PSR-12 validation before commits
 - ✅ **DRY**: No code duplication
 - ✅ **SOLID**: Principles applied throughout
 - ✅ **Type Hints**: Full type declarations
 - ✅ **Documentation**: PHPDoc comments
+
+### PSR-12 Pre-Commit Validation
+
+This project includes a **pre-commit Git hook** that automatically validates PSR-12 compliance before allowing commits. This ensures code quality and consistency across the codebase.
+
+**How it works:**
+- The hook runs `Laravel Pint` in test mode on staged PHP files
+- If PSR-12 violations are found, the commit is **blocked**
+- You must fix violations before committing
+- No violations are allowed when pushing to the repository
+
+**Setup (one-time):**
+```bash
+# Make the hook executable (Git Bash)
+chmod +x .git/hooks/pre-commit
+```
+
+**Manual commands:**
+```bash
+# Check PSR-12 compliance
+vendor/bin/pint --test
+
+# Auto-fix violations
+vendor/bin/pint
+```
+
+**Configuration:**
+- PSR-12 preset configured in `pint.json`
+- Hook located at `.git/hooks/pre-commit`
 
 ##  Additional Notes
 
@@ -371,9 +402,13 @@ For detailed API documentation, see:
 - [Postman Collection](Tocaan Order Management API.postman_collection.json) - Import into Postman
 
 
-## contributiom 
-1. Follow PSR-12 coding standards
-2. Write tests for new features
-3. Ensure all tests pass
+## 🤝 Contributing
+
+1. **Follow PSR-12 coding standards** - Pre-commit hook automatically validates this
+2. **Write tests for new features** - Maintain test coverage
+3. **Ensure all tests pass** - Run `php artisan test` before pushing
+4. **Pre-commit validation** - The Git hook will block commits with PSR-12 violations
+
+**Note**: The pre-commit hook ensures no PSR-12 violations are allowed when pushing. If violations are found, fix them using `vendor/bin/pint` before committing.
 
 
